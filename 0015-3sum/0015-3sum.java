@@ -9,7 +9,7 @@ class Solution {
                 continue;
             }
 
-            int left = i + 1, right = n -1;
+            int left = i + 1, right = n - 1;
             while(left < right) {
                 int sum = nums[i] + nums[left] + nums[right];
 
@@ -21,7 +21,7 @@ class Solution {
                     result.add(List.of(nums[i], nums[left], nums[right]));
 
                     while(left < right && nums[left] == nums[left+1]) {
-                        left +=1;
+                        left += 1;
                     }
 
                     while(left < right && nums[right] == nums[right-1]) {
