@@ -1,28 +1,27 @@
 class Solution {
     public void wallsAndGates(int[][] rooms) {
-        int m = rooms.length, n = rooms[0].length;
-        final int WALL = -1, GATE = 0, EMPTY = Integer.MAX_VALUE;
-        Queue<int[]> queue = new ArrayDeque<>();
+        final int INF = Integer.MAX_VALUE, WALL = -1, GATE = 0;
+        final int[][] DIRS = {{0, 1}, {1, 0}, {-1, 0}, {0, -1}};
+        int rows = rooms.length, cols = rooms[0].length;
 
-        for (int i = 0; i < m; i++) {
-            for (int j = 0; j < n; j++) {
-                if (rooms[i][j] == GATE) queue.offer(new int[]{i, j});
+        Queue<int[]> queue = new ArrayDeque<>();
+        for (int r = 0; r < rows; r++) {
+            for (int c = 0; c < cols; c++) {
+                if (rooms[r][c] == GATE) queue.offer(new int[]{r, c, 0});
             }
         }
 
-        int[][] DIR = {{0, 1}, {-1, 0}, {1, 0}, {0, -1}};
         while (!queue.isEmpty()) {
-            int[] cell = queue.poll();
-            int row = cell[0], col = cell[1];
+            int[] cur = queue.poll();
+            int row = cur[0], col = cur[1], distance = cur[2];
 
-            for (int[] dir : DIR) {
-                int nr = dir[0] + row;
-                int nc = dir[1] + col;
+            for (int[] dir : DIRS) {
+                int nr = row + dir[0], nc = col + dir[1];
+                if (nr < 0 || nr >= rows || nc < 0 || nc >= cols) continue;
+                if (rooms[nr][nc] != INF) continue;
 
-                if (nr >= 0 && nr < m && nc >= 0 && nc < n && rooms[nr][nc] == EMPTY) {
-                    rooms[nr][nc] = rooms[row][col] + 1;
-                    queue.offer(new int[]{nr, nc});
-                }
+                rooms[nr][nc] = distance + 1;
+                queue.offer(new int[]{nr, nc, distance + 1});
             }
         }
     }
