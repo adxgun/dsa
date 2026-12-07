@@ -240,6 +240,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [1833-find-the-highest-altitude](https://github.com/adxgun/dsa/tree/master/1833-find-the-highest-altitude) |
 | [1838-frequency-of-the-most-frequent-element](https://github.com/adxgun/dsa/tree/master/1838-frequency-of-the-most-frequent-element) |
 | [1847-closest-room](https://github.com/adxgun/dsa/tree/master/1847-closest-room) |
+| [1848-minimum-distance-to-the-target-element](https://github.com/adxgun/dsa/tree/master/1848-minimum-distance-to-the-target-element) |
 | [1855-maximum-distance-between-a-pair-of-values](https://github.com/adxgun/dsa/tree/master/1855-maximum-distance-between-a-pair-of-values) |
 | [1858-longest-word-with-all-prefixes](https://github.com/adxgun/dsa/tree/master/1858-longest-word-with-all-prefixes) |
 | [1870-minimum-speed-to-arrive-on-time](https://github.com/adxgun/dsa/tree/master/1870-minimum-speed-to-arrive-on-time) |
