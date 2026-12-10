@@ -1,15 +1,11 @@
 class Solution {
     public boolean isValid(String s) {
         Stack<Character> tracker = new Stack<>();
-        for (char c : s.toCharArray()) {
-            if (c == '(' || c == '[' || c == '{') {
-                tracker.push(c);
-            }
-            if (c == ')' || c == ']' || c == '}') {
-                if (tracker.isEmpty() || !isPair(tracker.pop(), c)) {
-                    return false;
-                }
-            }
+        for (char ch : s.toCharArray()) {
+            if (ch == '(' || ch == '[' || ch == '{') tracker.push(ch);
+            else if (ch == ')' || ch == ']' || ch == '}') {
+                if (tracker.isEmpty() || !isPair(tracker.pop(), ch)) return false;
+            } else tracker.push(ch);
         }
         return tracker.isEmpty();
     }
